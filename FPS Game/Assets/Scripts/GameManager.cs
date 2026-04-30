@@ -2,6 +2,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using TMPro;
 
 public class GameManager : MonoBehaviour
 {
@@ -31,17 +32,32 @@ public class GameManager : MonoBehaviour
 
     public GameObject gameOption;
 
+    public TextMeshProUGUI killCountText;
+    int killCount = 0;
+
     private void Start()
     {
         gState = GameState.Opening;
         gameText = gameLabel.GetComponent<Text>();
 
         player = GameObject.Find("Player").GetComponent<PlayerMove>();
+
+        if (killCountText != null)
+            killCountText.text = "Kill : 0";
+
+        LockCursor();
+    }
+
+    public void AddKill()
+    {
+        killCount++;
+        if (killCountText != null)
+            killCountText.text = "Kill : " + killCount;
     }
 
     private void Update()
     {
-        if (player.hp <= 0)
+        if (player.hp <= 0 && gState != GameState.GameOver)
         {
             player.GetComponentInChildren<Animator>().SetFloat("MoveMotion", 0);
 
@@ -53,6 +69,7 @@ public class GameManager : MonoBehaviour
             buttons.gameObject.SetActive(true);
 
             gState = GameState.GameOver;
+            UnlockCursor();
         }
     }
 
@@ -80,6 +97,7 @@ public class GameManager : MonoBehaviour
         gameOption.SetActive(true);
         Time.timeScale = 0;
         gState = GameState.Pause;
+        UnlockCursor();
     }
 
     public void CloseOptionWindow()
@@ -87,6 +105,7 @@ public class GameManager : MonoBehaviour
         gameOption.SetActive(false);
         Time.timeScale = 1f;
         gState = GameState.Run;
+        LockCursor();
     }
 
     public void RestartGame()
@@ -98,5 +117,17 @@ public class GameManager : MonoBehaviour
     public void QuitGame()
     {
         Application.Quit();
+    }
+
+    void LockCursor()
+    {
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
+    }
+
+    void UnlockCursor()
+    {
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
     }
 }

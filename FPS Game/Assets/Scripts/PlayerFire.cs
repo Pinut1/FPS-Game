@@ -94,10 +94,11 @@ public class PlayerFire : MonoBehaviour
             RaycastHit hitInfo = new RaycastHit();
             if (Physics.Raycast(ray, out hitInfo))
             {
-                if (hitInfo.transform.gameObject.layer == LayerMask.NameToLayer("Enemy"))
+                EnemyFSM eFSM = hitInfo.transform.GetComponentInParent<EnemyFSM>();
+                if (eFSM != null)
                 {
-                    EnemyFSM eFSM = hitInfo.transform.GetComponent<EnemyFSM>();
-                    eFSM.HitEnemy(weaponPower);
+                    bool isHeadshot = hitInfo.transform.name.ToLower().Contains("head");
+                    eFSM.HitEnemy(isHeadshot ? 9999 : weaponPower);
                 }
                 else
                 {

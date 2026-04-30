@@ -4,7 +4,7 @@ using UnityEngine.UI;
 
 public class PlayerMove : MonoBehaviour
 {
-    [Header("ÇÃ·¹ÀÌ¾î ÀÌµ¿ ¼Óµµ")]
+    [Header("ï¿½Ã·ï¿½ï¿½Ì¾ï¿½ ï¿½Ìµï¿½ ï¿½Óµï¿½")]
     [Range(1f, 10f)]
     public float moveSpeed = 7f;
 
@@ -14,19 +14,26 @@ public class PlayerMove : MonoBehaviour
     [SerializeField]
     float yVelocity = 0;
 
-    [Header("ÇÃ·¹ÀÌ¾î Á¡ÇÁ")]
+    [Header("ï¿½Ã·ï¿½ï¿½Ì¾ï¿½ ï¿½ï¿½ï¿½ï¿½")]
     public float jumpPower = 10f;
     [Space(10f)]
     [HideInInspector]
     public bool isJumping = false;
 
-    [Header("ÇÃ·¹ÀÌ¾î Ã¼·Â")]
+    [Header("ï¿½Ã·ï¿½ï¿½Ì¾ï¿½ Ã¼ï¿½ï¿½")]
     public int hp = 20;
     int maxHp = 20;
     public Slider hpSlider;
     public GameObject hitEffect;
 
+    [Header("ì €ì²´ë ¥ ì´íŽ™íŠ¸")]
+    public Image lowHealthOverlay;
+    public float blinkSpeed = 2f;
+    public float maxOverlayAlpha = 0.65f;
+
     Animator anim;
+
+    static readonly float lowHealthThreshold = 0.15f;
 
     private void Start()
     {
@@ -65,6 +72,31 @@ public class PlayerMove : MonoBehaviour
         dir.y = yVelocity;
 
         cc.Move(dir * moveSpeed * Time.deltaTime);
+
+        UpdateLowHealthOverlay();
+    }
+
+    void UpdateLowHealthOverlay()
+    {
+        if (lowHealthOverlay == null) return;
+
+        bool isLowHealth = hp > 0 && (float)hp / maxHp <= lowHealthThreshold;
+
+        if (isLowHealth)
+        {
+            if (!lowHealthOverlay.gameObject.activeSelf)
+                lowHealthOverlay.gameObject.SetActive(true);
+
+            float alpha = Mathf.Abs(Mathf.Sin(Time.time * blinkSpeed)) * maxOverlayAlpha;
+            Color c = lowHealthOverlay.color;
+            c.a = alpha;
+            lowHealthOverlay.color = c;
+        }
+        else
+        {
+            if (lowHealthOverlay.gameObject.activeSelf)
+                lowHealthOverlay.gameObject.SetActive(false);
+        }
     }
 
     public void DamageAction(int damage)

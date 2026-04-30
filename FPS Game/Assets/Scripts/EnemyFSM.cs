@@ -84,7 +84,7 @@ public class EnemyFSM : MonoBehaviour
         if (Vector3.Distance(transform.position, player.position) < findDistance)
         {
             m_State = EnemyState.Move;
-            print("»óÅÂ ÀüÈ¯ : Idle -> Move");
+            print("ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½È¯ : Idle -> Move");
 
             anim.SetTrigger("IdleToMove");
         }
@@ -95,7 +95,7 @@ public class EnemyFSM : MonoBehaviour
         if (Vector3.Distance(transform.position, originPos) > moveDistance)
         {
             m_State = EnemyState.Return;
-            print("»óÅÂ ÀüÈ¯ : Move -> Return");
+            print("ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½È¯ : Move -> Return");
         }
         else if (Vector3.Distance(transform.position, player.position) > attackDistance)
         {
@@ -112,7 +112,7 @@ public class EnemyFSM : MonoBehaviour
         else
         {
             m_State = EnemyState.Attack;
-            print("»óÅÂ ÀüÈ¯ : Move -> Attack");
+            print("ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½È¯ : Move -> Attack");
 
             currentTime = attackDelay;
 
@@ -129,7 +129,7 @@ public class EnemyFSM : MonoBehaviour
             if (currentTime > attackDelay)
             {
                 //player.GetComponent<PlayerMove>().DamageAction(attackPower);
-                print("°ø°Ý");
+                print("ï¿½ï¿½ï¿½ï¿½");
                 currentTime = 0;
 
                 anim.SetTrigger("StartAttack");
@@ -138,7 +138,7 @@ public class EnemyFSM : MonoBehaviour
         else
         {
             m_State = EnemyState.Move;
-            print("»óÅÂ ÀüÈ¯ : Attack -> Move");
+            print("ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½È¯ : Attack -> Move");
             currentTime = 0;
 
             anim.SetTrigger("AttackToMove");
@@ -173,7 +173,7 @@ public class EnemyFSM : MonoBehaviour
 
             hp = maxHp;
             m_State = EnemyState.Idle;
-            print("»óÅÂ ÀüÈ¯ : Return -> Idle");
+            print("ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½È¯ : Return -> Idle");
 
             anim.SetTrigger("MoveToIdle");
         }
@@ -194,7 +194,7 @@ public class EnemyFSM : MonoBehaviour
         if (hp > 0)
         {
             m_State = EnemyState.Damaged;
-            print("»óÅÂ ÀüÈ¯ : Any state -> Damaged");
+            print("ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½È¯ : Any state -> Damaged");
 
             anim.SetTrigger("Damaged");
             Damaged();
@@ -202,7 +202,7 @@ public class EnemyFSM : MonoBehaviour
         else
         {
             m_State = EnemyState.Die;
-            print("»óÅÂ ÀüÈ¯ : Any state -> Die");
+            print("ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½È¯ : Any state -> Die");
 
             anim.SetTrigger("Die");
             Die();
@@ -220,7 +220,7 @@ public class EnemyFSM : MonoBehaviour
         yield return new WaitForSeconds(1.0f);
 
         m_State = EnemyState.Move;
-        print("»óÅÂ ÀüÈ¯ : Damaged -> Move");
+        print("ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½È¯ : Damaged -> Move");
     }
 
     void Die()
@@ -234,7 +234,7 @@ public class EnemyFSM : MonoBehaviour
         cc.enabled = false;
 
         yield return new WaitForSeconds(2f);
-        print("¼Ò¸ê!");
+        GameManager.gm.AddKill();
         Destroy(gameObject);
     }
 }
